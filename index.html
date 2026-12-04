@@ -228,7 +228,7 @@ tfoot td{font-weight:700;border-top:1px solid var(--rule);background:rgba(255,25
   .kpis .tile:nth-child(-n+2){border-top:0;padding-top:0}
   .tile .val{font-size:23px}
   .tile .lbl{font-size:13.5px}
-  .cmp span:last-child{display:none}
+  .cmp span:last-child{display:none} .dstat .cmp span:last-child{display:inline}
   .card,.hero,#view > .kpis{padding:14px}
   .tbl-wrap{margin:0 -14px;padding:0 14px}
   .card h2{font-size:17px}
@@ -310,6 +310,61 @@ tfoot td{font-weight:700;border-top:1px solid var(--rule);background:rgba(255,25
   .kmeta > span[aria-hidden]{display:none}
 }
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+
+/* Verkoopkanalen v2 */
+.stats.k3s{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:8px;padding:5px 6px 5px 10px;font-size:14px;font-weight:600;cursor:pointer}
+.dchip:hover{background:var(--card-hi);border-color:#3a3e45}
+.switch{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;cursor:pointer;user-select:none;min-height:38px}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{width:36px;height:20px;border-radius:10px;background:#2c3037;position:relative;transition:background .15s;flex:none}
+.switch .track::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch input:checked + .track{background:var(--brand)}
+.switch input:checked + .track::after{transform:translateX(16px)}
+.switch input:focus-visible + .track{outline:2px solid var(--link);outline-offset:2px}
+.flabel .info{display:inline-grid;width:18px;height:18px;border-radius:5px;border:1px solid var(--rule);place-items:center;font-size:11px;color:var(--dim);cursor:help;margin-left:4px;vertical-align:1px}
+.ktools{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.quick{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qbtn{border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:8px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer}
+.qbtn:hover{background:var(--card-hi)}
+.ktbl tbody tr{cursor:pointer}
+.ktbl tbody tr:not(.on) td:not(.cbcol){opacity:.78}
+.ktbl tbody tr:hover td{opacity:1}
+.cbcol{width:34px;padding-right:0!important}
+.cb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:5px;border:2px solid var(--c);margin:0;cursor:pointer;display:grid;place-items:center;background:transparent}
+.cb:checked{background:var(--c)}
+.cb:checked::after{content:"";width:5px;height:10px;border:solid #0a0b0d;border-width:0 2.5px 2.5px 0;transform:translate(0,-1px) rotate(45deg)}
+.cb:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.cname{border:0;background:none;padding:0;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.cname:hover{color:var(--link);text-decoration:underline}
+.sortb{border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.sortb:hover{color:var(--ink)}
+th[aria-sort="ascending"] .sortb,th[aria-sort="descending"] .sortb{color:var(--ink)}
+.sarr{font-size:11px;opacity:.7}
+.spk{width:100px;height:28px;display:block}
+.only-s{display:none;margin-top:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.noscroll{overflow:hidden}
+#drawer .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;animation:fadein .15s}
+#drawer .dpanel{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--panel);border-left:1px solid var(--rule);z-index:41;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:20px;animation:slidein .2s ease-out;outline:0}
+@keyframes fadein{from{opacity:0}}
+@keyframes slidein{from{transform:translateX(30px);opacity:0}}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dhead h2{font-size:22px;margin-top:2px}
+.dhead .ibtn{border-color:var(--rule)}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.dstat b{display:block;font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;margin:4px 0 6px}
+.lbl{font-size:14px;color:var(--muted);font-weight:500}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dgrid > div{border:1px solid var(--rule);border-radius:10px;padding:12px;background:var(--cardbg);display:flex;flex-direction:column;gap:2px}
+.dgrid b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.dchart{width:100%;height:auto;display:block}
+.dsrc{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:1px solid var(--rule);padding-top:16px;flex-wrap:wrap}
+.kbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:9px;color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:none}
+.kbtn:hover{background:var(--card-hi)}
+@media (max-width:1080px){ .stats.k3s{grid-template-columns:repeat(2,minmax(0,1fr))} .hide-m{display:none} }
+@media (max-width:560px){ .stats.k3s{grid-template-columns:minmax(0,1fr)} .hide-s{display:none} .only-s{display:block} .ktbl .kmeta > span{display:none} .ktbl td,.ktbl th{padding-left:6px;padding-right:6px} .ktbl{font-size:14.5px} .ktbl .cname{overflow-wrap:anywhere} .stats.k3s .stat .sf span:first-child{display:inline} }
 </style>
 
 <div class="banner"><b>Prototype met demodata.</b> Dit zijn geen echte cijfers van MajesticAlly.</div>
@@ -502,7 +557,7 @@ function channels(){
 }
 
 /* ---------- State ---------- */
-const state = {period:'maand', gran:'dag', cost:'regel', goal:95000, ca:Date.UTC(2026,9,1), cb:Date.UTC(2026,9,31), cmp:new Set([1,2,3]), cmpPrev:false, cmpMode:'maand', yA:2026, yB:2025, chP:'jaar', m0:0, m1:9, pink:true};
+const state = {period:'maand', gran:'dag', cost:'regel', goal:95000, ca:Date.UTC(2026,9,1), cb:Date.UTC(2026,9,31), cmp:new Set([0,1,2,3]), sort:{key:'tA', dir:-1}, detail:null, cmpPrev:false, cmpMode:'maand', yA:2026, yB:2025, chP:'jaar', m0:0, m1:9, pink:true};
 try { const p = localStorage.getItem('ma-period'); if (p && (PERIODS[p] || p === 'aangepast')) state.period = p; } catch(e) {}
 
 /* ---------- Helpers ---------- */
@@ -731,77 +786,132 @@ V.overzicht = {
 V.kanalen = {
   title:'Verkoopkanalen', meta:'Alle verkoopkanalen naast elkaar, per afgesloten maand', period:false,
   html(){
-    const cs = channels().sort((a,b) => b.tA - a.tA);
-    const TA = cs.reduce((a,c) => a + c.tA, 0), TB = cs.reduce((a,c) => a + c.tB, 0), KA = cs.reduce((a,c) => a + c.tA*c.keep, 0);
-    const downs = cs.filter(c => c.tA < c.tB), up = cs.length - downs.length;
+    const all = channels();
+    const TA = all.reduce((a,c) => a + c.tA, 0), TB = all.reduce((a,c) => a + c.tB, 0), KA = all.reduce((a,c) => a + c.tA*c.keep, 0), KB = all.reduce((a,c) => a + c.tB*c.keep, 0);
+    const downs = all.filter(c => c.tA < c.tB).sort((a,b) => a.tA/a.tB - b.tA/b.tB), up = all.length - downs.length;
+    const sk = state.sort.key, dir = state.sort.dir;
+    const val = c => sk === 'name' ? c.name.toLowerCase() : sk === 'd' ? (c.tB ? c.tA/c.tB - 1 : 0) : sk === 'k' ? c.tA*c.keep : c.tA;
+    const cs = all.slice().sort((a,b) => { const x = val(a), y = val(b); return (x < y ? -1 : x > y ? 1 : 0)*dir; });
     const [m0, m1] = mRange(), single = m0 === m1, mode = single ? 'totaal' : state.cmpMode;
-    const spark = c => { const mx = Math.max(...B(c), ...A(c)) || 1; return `<svg viewBox="0 0 100 28" width="100" height="28" aria-hidden="true">${A(c).map((v,i) => { const o = i >= m0 && i <= m1 ? 1 : .3; return `<rect x="${i*10 + 1}" y="${28 - B(c)[i]/mx*26}" width="8" height="${B(c)[i]/mx*26}" fill="#3a3f47" opacity="${o}"/><rect x="${i*10 + 2.5}" y="${28 - v/mx*26}" width="5" height="${v/mx*26}" rx="1" fill="var(--teal)" opacity="${o}"/>`; }).join('')}</svg>`; };
+    const months = arr => sl(arr);
+    const monthSum = f => { const out = []; for (let m = m0; m <= m1; m++) out.push(all.reduce((a,c) => a + f(c, m), 0)); return out; };
     const opts = (list, sel) => list.map(y => `<option value="${y}"${y === sel ? ' selected' : ''}>${y}</option>`).join('');
     const mopts = sel => MONF.slice(0,10).map((m,i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${m}</option>`).join('');
     const pBtns = Object.entries(CHP).map(([k,p]) => `<button type="button" data-p="${k}" aria-pressed="${state.chP === k}">${p.label}</button>`).join('') + `<button type="button" data-p="aangepast" aria-pressed="${state.chP === 'aangepast'}">Aangepast</button>`;
+    const th = (k, l, cls) => `<th class="${cls || ''}" aria-sort="${sk === k ? (dir < 0 ? 'descending' : 'ascending') : 'none'}"><button type="button" class="sortb" data-sort="${k}">${l}<span class="sarr" aria-hidden="true">${sk === k ? (dir < 0 ? '↓' : '↑') : '↕'}</span></button></th>`;
+    const spark = c => { const a = A(c), b = B(c), mx = Math.max(...a, ...b) || 1; return `<svg class="spk" viewBox="0 0 100 28" aria-hidden="true">${a.map((v,i) => { const o = i >= m0 && i <= m1 ? 1 : .28; return `<rect x="${i*10 + 1}" y="${28 - b[i]/mx*26}" width="8" height="${b[i]/mx*26}" rx="1" fill="#3a3f47" opacity="${o}"/><rect x="${i*10 + 2.5}" y="${28 - v/mx*26}" width="5" height="${v/mx*26}" rx="1" fill="var(--teal)" opacity="${o}"/>`; }).join('')}</svg>`; };
+    const pinkInfo = 'De Pinksterconferentie valt niet elk jaar in dezelfde maand (2024 en 2026 in mei, 2025 in juni). Vergelijk je losse maanden, zet hem dan uit.';
     return `
-    <div class="filters">
+    <div class="filters kfilters">
       <div class="fgroup"><span class="flabel" id="chplabel">Periode</span><div class="seg" id="chP" role="group" aria-labelledby="chplabel">${pBtns}</div></div>
       <div class="fgroup"${state.chP === 'aangepast' ? '' : ' hidden'}><span class="flabel">Maanden</span>
         <div class="mrange"><select class="sel" id="m0" aria-label="Van maand">${mopts(state.m0)}</select><span class="muted">t/m</span><select class="sel" id="m1" aria-label="Tot en met maand">${mopts(state.m1)}</select></div></div>
-      <div class="fgroup"><label class="flabel" for="yA">Jaar</label><select class="sel" id="yA">${opts(YEARS.slice(0, -1), state.yA)}</select></div>
-      <div class="fgroup"><label class="flabel" for="yB">Vergelijken met</label><select class="sel" id="yB">${opts(YEARS.filter(y => y < state.yA), state.yB)}</select></div>
-      <div class="fgroup"><span class="flabel">Pinksterconferentie</span><label class="chk" for="pink" style="padding:8px 0"><input type="checkbox" id="pink"${state.pink ? ' checked' : ''}> Meetellen</label></div>
+      <div class="fgroup"><span class="flabel" id="ylabel">Jaar</span><div class="mrange" role="group" aria-labelledby="ylabel"><select class="sel" id="yA" aria-label="Jaar">${opts(YEARS.slice(0, -1), state.yA)}</select><span class="muted">vergeleken met</span><select class="sel" id="yB" aria-label="Vergelijken met">${opts(YEARS.filter(y => y < state.yA), state.yB)}</select></div></div>
+      <div class="fgroup"><span class="flabel">Pinksterconferentie <span class="info" tabindex="0" title="${esc(pinkInfo)}" aria-label="${esc(pinkInfo)}">i</span></span>
+        <label class="switch" for="pink"><input type="checkbox" id="pink" role="switch"${state.pink ? ' checked' : ''}><span class="track" aria-hidden="true"></span>Meetellen</label></div>
     </div>
-    <div class="kpis k3">
-      <div class="tile"><span class="lbl">Omzet ${state.pink ? 'alle kanalen' : 'zonder Pinksterconferentie'}</span><span class="val">${eur.format(TA)}</span><span class="cmp">${change(TA, TB)}<span>t.o.v. ${state.yB}</span></span><span class="note">${mLabel()} ${state.yA}</span></div>
-      ${tile('Opbrengst voor MajesticAlly', eur.format(KA), '', 'Na aftrek van het margedeel van partnershops')}
-      <div class="tile"><span class="lbl">Groei per kanaal</span>
-        <div class="updown"><span class="ud up"><b>${up}</b> groeien</span><span class="ud down"><b>${downs.length}</b> dalen</span></div>
-        <span class="note">${downs.length ? 'Dalen: ' + downs.map(c => `<a href="#rij-${c.i}" data-jump="${c.i}">${esc(c.name)}</a>`).join(', ') : 'Geen kanalen dalen'}</span></div>
+    <div class="stats k3s">
+      ${statCard(state.pink ? 'Omzet alle kanalen' : 'Omzet zonder Pinksterconferentie', 'Alle kanalen opgeteld, exclusief btw', eur.format(TA), monthSum((c,m) => A(c)[m]), change(TA, TB), mLabel() + ' ' + state.yA)}
+      ${statCard('Opbrengst voor MajesticAlly', 'Omzet na aftrek van het deel dat partnershops zelf houden', eur.format(KA), monthSum((c,m) => A(c)[m]*c.keep), change(KA, KB), 'Na aftrek partnerdeel')}
+      <div class="stat">
+        <div class="sl">Groei per kanaal<span class="info" title="Kanalen met meer of minder omzet dan in ${state.yB}, in dezelfde maanden">i</span></div>
+        <div class="updown" style="margin-top:4px"><span class="ud up"><b>${up}</b> groeien</span><span class="ud down"><b>${downs.length}</b> dalen</span></div>
+        <div class="dlist">${downs.length ? downs.map(c => `<button type="button" class="dchip" data-open="${c.i}">${esc(c.name)} ${change(c.tA, c.tB)}</button>`).join('') : '<span class="snote">Geen kanalen dalen</span>'}</div>
+        <div class="sf"><span>${downs.length ? 'Klik op een kanaal voor details' : ''}</span></div>
+      </div>
     </div>
-    <section class="card">
+    <section class="card kcard">
       <div class="card-head">
-        <div><h2>Kanalen vergelijken</h2><div class="sub">Vink de kanalen aan die je naast elkaar wilt zien. ${mLabel()}.</div></div>
-        <label class="chk" for="cmpPrev"><input type="checkbox" id="cmpPrev"${state.cmpPrev ? ' checked' : ''}> Toon ${state.yB} als stippellijn</label>
+        <div><h2>Kanalen</h2><div class="sub">Vink kanalen aan om ze in de grafiek te zien. Klik op een naam voor details.</div></div>
+        <div class="tabs" id="cmpMode" role="group" aria-label="Weergave grafiek">
+          <button type="button" data-m="maand" aria-pressed="${mode === 'maand'}"${single ? ' disabled title="Kies minstens twee maanden"' : ''}>Per maand</button>
+          <button type="button" data-m="totaal" aria-pressed="${mode === 'totaal'}">Totaal</button>
+        </div>
       </div>
-      <div class="tabs" id="cmpMode" role="group" aria-label="Weergave vergelijking">
-        <button type="button" data-m="maand" aria-pressed="${mode === 'maand'}"${single ? ' disabled title="Kies minstens twee maanden"' : ''}>Per maand</button>
-        <button type="button" data-m="totaal" aria-pressed="${mode === 'totaal'}">Totaal en groei</button>
+      <div class="ktools">
+        <div class="quick" id="quick" role="group" aria-label="Snel kiezen"><span class="muted">Snel kiezen:</span>
+          <button type="button" class="qbtn" data-q="top">Top 3</button><button type="button" class="qbtn" data-q="shops">Webshops</button><button type="button" class="qbtn" data-q="all">Alles</button><button type="button" class="qbtn" data-q="none">Niets</button></div>
+        <label class="switch" for="cmpPrev"><input type="checkbox" id="cmpPrev" role="switch"${state.cmpPrev ? ' checked' : ''}><span class="track" aria-hidden="true"></span>${state.yB} als stippellijn</label>
       </div>
-      <div class="cmpgrid">
-        <div class="chart" id="cmpChart"></div>
-        <fieldset class="pick" id="cmpPick">
-          <legend>Kanalen</legend>
-          ${CH.map((c,i) => showCh(i) ? `<label class="opt" for="cmp-${i}"><input type="checkbox" id="cmp-${i}" data-i="${i}"${state.cmp.has(i) ? ' checked' : ''}><span class="sw" style="background:${CMP_COLORS[i]}"></span>${c.name}</label>` : '').join('')}
-          <div class="pickbtns"><button type="button" class="lnk" data-all="1">Alles</button><button type="button" class="lnk" data-all="0">Niets</button></div>
-        </fieldset>
-      </div>
-    </section>
-    <div class="card">
-      <div><h2>Alle verkoopkanalen</h2><div class="sub">${mLabel()} ${state.yA} tegenover ${state.yB}. Balkjes: omzet per maand (groen = ${state.yA}, grijs = ${state.yB}, buiten de gekozen periode lichter).</div></div>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>Kanaal</th><th class="r">Omzet ${state.yA}</th><th>t.o.v. ${state.yB}</th><th>Aandeel</th><th>Per maand</th><th class="r">Opbrengst</th></tr></thead>
-        <tbody>${cs.map(c => `<tr id="rij-${c.i}">
-          <td><span class="name">${c.name}</span><div class="muted kmeta">${srcChip(c.src, true)}<span>${c.type}${c.keep < 1 ? ', houdt ' + pct(c.keep) + ' over' : ''}</span></div></td>
-          <td class="r num">${eur.format(c.tA)}</td>
-          <td>${change(c.tA, c.tB)}</td>
-          <td><div class="share"><div class="bar"><i style="width:${TA ? c.tA/TA*100 : 0}%"></i></div><span class="muted num">${TA ? pct(c.tA/TA) : '—'}</span></div></td>
-          <td>${spark(c)}</td>
-          <td class="r num">${eur.format(c.tA*c.keep)}</td></tr>`).join('')}</tbody>
-        <tfoot><tr><td>Totaal</td><td class="r num">${eur.format(TA)}</td><td>${change(TA, TB)}</td><td></td><td></td><td class="r num">${eur.format(KA)}</td></tr></tfoot>
+      <div class="chart" id="cmpChart"></div>
+      <div class="tbl-wrap"><table class="ktbl">
+        <thead><tr><th class="cbcol"><span class="sr">In grafiek</span></th>${th('name','Kanaal')}${th('tA','Omzet ' + state.yA,'r')}${th('d','Groei','r hide-s')}<th class="hide-m">Aandeel</th><th class="hide-m">Per maand</th>${th('k','Opbrengst','r hide-s')}</tr></thead>
+        <tbody>${cs.map(c => `<tr id="rij-${c.i}" data-open="${c.i}" class="${state.cmp.has(c.i) ? 'on' : ''}">
+          <td class="cbcol"><input type="checkbox" class="cb" data-i="${c.i}" style="--c:${CMP_COLORS[c.i]}"${state.cmp.has(c.i) ? ' checked' : ''} aria-label="${esc(c.name)} in grafiek"></td>
+          <td><button type="button" class="cname" data-open="${c.i}">${esc(c.name)}</button><div class="muted kmeta">${srcChip(c.src, true)}<span>${c.type}${c.keep < 1 ? ', houdt ' + pct(c.keep) + ' over' : ''}</span></div></td>
+          <td class="r num">${eur.format(c.tA)}<div class="only-s">${change(c.tA, c.tB)}</div></td>
+          <td class="r hide-s">${change(c.tA, c.tB)}</td>
+          <td class="hide-m"><div class="share"><div class="bar"><i style="width:${TA ? c.tA/TA*100 : 0}%"></i></div><span class="muted num">${TA ? pct(c.tA/TA) : '—'}</span></div></td>
+          <td class="hide-m">${spark(c)}</td>
+          <td class="r num hide-s">${eur.format(c.tA*c.keep)}</td></tr>`).join('')}</tbody>
+        <tfoot><tr><td class="cbcol"></td><td>Totaal</td><td class="r num">${eur.format(TA)}<div class="only-s">${change(TA, TB)}</div></td><td class="r hide-s">${change(TA, TB)}</td><td class="hide-m"></td><td class="hide-m"></td><td class="r num hide-s">${eur.format(KA)}</td></tr></tfoot>
       </table></div>
-      <div class="callout">De Pinksterconferentie valt niet elk jaar in dezelfde maand (2024 en 2026 in mei, 2025 in juni). Vergelijk je losse maanden, zet hem dan uit bij <b>Meetellen</b>. Kanalen met de bron <b>Handmatig</b> vul je in onder <a href="#invoer">Invoer</a>.</div>
-    </div>`;
+      <div class="legend"><span><i style="border-top:8px solid var(--teal);width:6px"></i>${state.yA}</span><span><i style="border-top:8px solid #3a3f47;width:10px"></i>${state.yB}</span><span>Lichter = buiten de gekozen periode</span></div>
+    </section>`;
   },
   after(){
     drawCompare();
+    if (state.detail != null) openDetail(state.detail, true);
+    const view = document.getElementById('view');
     document.getElementById('chP').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.chP = b.dataset.p; render(); });
     ['m0','m1'].forEach(k => document.getElementById(k).addEventListener('change', e => { state[k] = +e.target.value; if (state.m0 > state.m1) [state.m0, state.m1] = [state.m1, state.m0]; render(); }));
-    document.getElementById('pink').addEventListener('change', e => { state.pink = e.target.checked; render(); });
-    document.querySelector('#view .kpis').addEventListener('click', e => { const a = e.target.closest('[data-jump]'); if (!a) return; e.preventDefault(); const row = document.getElementById('rij-' + a.dataset.jump); if (!row) return; row.scrollIntoView({behavior:'smooth', block:'center'}); row.querySelectorAll('td').forEach(td => { td.style.transition = 'background .6s'; td.style.background = 'var(--warn-soft)'; setTimeout(() => td.style.background = '', 1400); }); });
+    document.getElementById('pink').addEventListener('change', e => { state.pink = e.target.checked; if (!state.pink && state.detail === PINK) state.detail = null; render(); });
     ['yA','yB'].forEach(k => document.getElementById(k).addEventListener('change', e => { state[k] = +e.target.value; if (state.yB >= state.yA) state.yB = state.yA - 1; render(); }));
-    document.getElementById('cmpPick').addEventListener('change', e => { const i = +e.target.dataset.i; if (isNaN(i)) return; e.target.checked ? state.cmp.add(i) : state.cmp.delete(i); drawCompare(); });
-    document.getElementById('cmpPick').addEventListener('click', e => { const b = e.target.closest('[data-all]'); if (!b) return; state.cmp = new Set(b.dataset.all === '1' ? CH.map((_,i) => i) : []); document.querySelectorAll('#cmpPick input').forEach(x => x.checked = state.cmp.has(+x.dataset.i)); drawCompare(); });
     document.getElementById('cmpPrev').addEventListener('change', e => { state.cmpPrev = e.target.checked; drawCompare(); });
-    document.getElementById('cmpMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.cmpMode = b.dataset.m; document.querySelectorAll('#cmpMode button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawCompare(); });
+    document.getElementById('cmpMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; state.cmpMode = b.dataset.m; document.querySelectorAll('#cmpMode button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawCompare(); });
+    const syncCb = () => { document.querySelectorAll('.ktbl .cb').forEach(x => { x.checked = state.cmp.has(+x.dataset.i); x.closest('tr').classList.toggle('on', x.checked); }); drawCompare(); };
+    document.querySelector('.ktbl').addEventListener('change', e => { const cb = e.target.closest('.cb'); if (!cb) return; const i = +cb.dataset.i; cb.checked ? state.cmp.add(i) : state.cmp.delete(i); syncCb(); });
+    document.getElementById('quick').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (!b) return; const vis = channels();
+      const q = b.dataset.q; state.cmp = new Set(q === 'all' ? vis.map(c => c.i) : q === 'none' ? [] : q === 'shops' ? vis.filter(c => c.type === 'Eigen webshop' || c.type === 'Partnershop').map(c => c.i) : vis.filter(c => c.i !== PINK).sort((a,b) => b.tA - a.tA).slice(0,3).map(c => c.i)); syncCb(); });
+    view.querySelector('.ktbl thead').addEventListener('click', e => { const b = e.target.closest('[data-sort]'); if (!b) return; const k = b.dataset.sort; state.sort = state.sort.key === k ? {key:k, dir:-state.sort.dir} : {key:k, dir: k === 'name' ? 1 : -1}; render(); });
+    if (!view.dataset.kan){ view.dataset.kan = '1'; view.addEventListener('click', kanalenOpen); }
   }
 };
+function kanalenOpen(e){
+  if (!document.querySelector('.ktbl')) return;
+  if (e.target.closest('.cb, .cbcol, [data-sort], a')) return;
+  const t = e.target.closest('[data-open]'); if (!t) return;
+  openDetail(+t.dataset.open);
+}
+function openDetail(i, silent){
+  const c = channels().find(x => x.i === i); if (!c) { closeDetail(); return; }
+  state.detail = i;
+  const [m0, m1] = mRange(), a = A(c), b = B(c), inR = m => m >= m0 && m <= m1;
+  const rng = a.map((v,m) => ({m, v})).filter(x => inR(x.m) && x.v > 0);
+  const best = rng.length ? rng.reduce((p,x) => x.v > p.v ? x : p) : null, worst = rng.length > 1 ? rng.reduce((p,x) => x.v < p.v ? x : p) : null;
+  const TA = channels().reduce((s,x) => s + x.tA, 0);
+  const W = 400, H = 170, pb = 22, pl = 44, mx = niceMax(Math.max(...a, ...b, 1)), bw = (W - pl)/10;
+  let g = '';
+  for (let k = 1; k <= 4; k++){ const y = (H - pb)*(1 - k/4); g += `<line class="gl" x1="${pl}" x2="${W}" y1="${y}" y2="${y}"/><text class="ax" x="${pl - 6}" y="${Math.max(12, y + 4)}" text-anchor="end">${short(mx*k/4)}</text>`; }
+  a.forEach((v,m) => { const o = inR(m) ? 1 : .3, x = pl + m*bw, hb = b[m]/mx*(H - pb), ha = v/mx*(H - pb);
+    g += `<g opacity="${o}"><title>${MONF[m]}: ${state.yA} ${eur.format(v)}, ${state.yB} ${eur.format(b[m])}</title><rect x="${x + bw*.14}" y="${H - pb - hb}" width="${bw*.34}" height="${hb}" rx="2" fill="#3a3f47"/><rect x="${x + bw*.5}" y="${H - pb - ha}" width="${bw*.34}" height="${ha}" rx="2" fill="var(--teal)"/></g><text class="ax" x="${x + bw/2}" y="${H - 6}" text-anchor="middle">${MON[m]}</text>`; });
+  const kop = c.src === 'Handmatig' ? `<a class="kbtn" href="#invoer">Omzet invullen</a>` : `<a class="kbtn" href="#koppelingen">Bekijk koppeling</a>`;
+  const status = c.src === 'Handmatig' ? '<span class="chip manual">Handmatig ingevuld</span>' : `<span class="chip up">● Gekoppeld via ${c.src}</span>`;
+  let dr = document.getElementById('drawer');
+  if (!dr){ dr = document.createElement('div'); dr.id = 'drawer'; document.body.appendChild(dr); }
+  dr.innerHTML = `<div class="scrim" data-close></div><aside class="dpanel" role="dialog" aria-modal="true" aria-labelledby="dtitle" tabindex="-1">
+    <div class="dhead"><div><div class="muted">${c.type}${c.keep < 1 ? ', houdt ' + pct(c.keep) + ' over' : ''}</div><h2 id="dtitle">${esc(c.name)}</h2></div><button type="button" class="ibtn" data-close aria-label="Sluiten"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="dstat"><div><span class="lbl">Omzet ${mLabel().toLowerCase()} ${state.yA}</span><b>${eur.format(c.tA)}</b><span class="cmp">${change(c.tA, c.tB)}<span>t.o.v. ${eur.format(c.tB)} in ${state.yB}</span></span></div></div>
+    <div class="dgrid"><div><span class="lbl">Aandeel</span><b>${TA ? pct(c.tA/TA) : '—'}</b></div><div><span class="lbl">Opbrengst</span><b>${eur.format(c.tA*c.keep)}</b></div>
+      <div><span class="lbl">Beste maand</span><b>${best ? MONF[best.m] : '—'}</b><span class="muted">${best ? eur.format(best.v) : ''}</span></div><div><span class="lbl">Zwakste maand</span><b>${worst ? MONF[worst.m] : '—'}</b><span class="muted">${worst ? eur.format(worst.v) : ''}</span></div></div>
+    <div><div class="lbl" style="margin-bottom:8px">Per maand</div><svg class="dchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Omzet per maand ${state.yA} tegenover ${state.yB}">${g}</svg>
+      <div class="legend"><span><i style="border-top:8px solid var(--teal);width:8px"></i>${state.yA}</span><span><i style="border-top:8px solid #3a3f47;width:8px"></i>${state.yB}</span></div></div>
+    <div class="dsrc"><div><span class="lbl">Bron</span><div style="margin-top:4px">${status}</div></div>${kop}</div>
+    ${i === PINK ? '<div class="callout">Valt niet elk jaar in dezelfde maand. Vergelijk je losse maanden, zet hem dan uit bij Pinksterconferentie bovenaan.</div>' : ''}
+  </aside>`;
+  dr.hidden = false; document.body.classList.add('noscroll');
+  dr.querySelectorAll('[data-close]').forEach(x => x.addEventListener('click', closeDetail));
+  dr.querySelectorAll('a[href^="#"]').forEach(x => x.addEventListener('click', () => closeDetail()));
+  if (!silent) dr.querySelector('.dpanel').focus();
+}
+function closeDetail(){
+  const dr = document.getElementById('drawer'); const was = state.detail;
+  state.detail = null; if (dr){ dr.hidden = true; dr.innerHTML = ''; } document.body.classList.remove('noscroll');
+  const b = was != null && document.querySelector(`.cname[data-open="${was}"]`); if (b) b.focus();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && state.detail != null) closeDetail(); });
+let rzT; window.addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(drawCompare, 150); });
+window.addEventListener('hashchange', () => { if (state.detail != null && location.hash !== '#kanalen') closeDetail(); });
 
 const CMP_COLORS = ['#5aa9ff','#ff9f5a','#a58bff','#3fcf7a','#ff6fae','#f2c94c','#9aa7b4','#36d0e8'];
 function drawCompare(){
@@ -810,16 +920,16 @@ function drawCompare(){
   const [m0, m1] = mRange(), mode = m0 === m1 ? 'totaal' : state.cmpMode;
   document.getElementById('cmpPrev').closest('label').hidden = mode !== 'maand';
   if (!sel.length){ el.innerHTML = '<div class="empty">Vink een of meer kanalen aan om ze te vergelijken.</div>'; return; }
-  const W = 680, pl = 58, pr = 12;
+  const W = Math.max(320, Math.round(el.clientWidth) || 920), pl = 58, pr = 12, narrow = W < 560;
   if (mode === 'totaal'){
     const rows = sel.map(s => ({...s, tA: tot(sl(A(s.c))), tB: tot(sl(B(s.c)))})).sort((a,b) => b.tA - a.tA);
     const max = niceMax(Math.max(...rows.map(r => Math.max(r.tA, r.tB))));
-    const lw = 190, rh = 46, H = rows.length*rh + 30, X = v => lw + v/max*(W - lw - 120);
+    const lw = narrow ? 0 : 190, top = narrow ? 20 : 0, rh = 46 + top, H = rows.length*rh + 30, X = v => lw + v/max*(W - lw - (narrow ? 90 : 120));
     let s = '';
     for (let k = 0; k <= 4; k++){ const x = X(max*k/4); s += `<line class="gl" x1="${x}" x2="${x}" y1="0" y2="${H - 22}"/><text class="ax" x="${x}" y="${H - 6}" text-anchor="middle">${short(max*k/4)}</text>`; }
     rows.forEach((r,j) => {
-      const y = j*rh + 6, d = r.tB ? r.tA/r.tB - 1 : 0;
-      s += `<text x="0" y="${y + 20}" style="font-size:14px;font-weight:600;fill:var(--ink)">${esc(r.c.name)}</text>`;
+      const y0 = j*rh + 6, y = y0 + top, d = r.tB ? r.tA/r.tB - 1 : 0;
+      s += `<text x="0" y="${narrow ? y0 + 12 : y + 20}" style="font-size:14px;font-weight:600;fill:var(--ink)">${esc(r.c.name)}</text>`;
       s += `<rect x="${lw}" y="${y + 4}" width="${Math.max(1, X(r.tA) - lw)}" height="16" rx="3" fill="${r.col}"/>`;
       s += `<rect x="${lw}" y="${y + 23}" width="${Math.max(1, X(r.tB) - lw)}" height="9" rx="2" fill="${r.col}" fill-opacity=".3"/>`;
       s += `<text x="${X(r.tA) + 8}" y="${y + 17}" style="font-size:13.5px;font-weight:700;fill:var(--ink)">${short(r.tA)}</text>`;
@@ -828,7 +938,7 @@ function drawCompare(){
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Totale omzet per gekozen kanaal, ${state.yA} tegenover ${state.yB}">${s}</svg><div class="legend" style="margin-top:8px"><span><i style="border-top:8px solid var(--muted);width:14px"></i>${state.yA}</span><span><i style="border-top:5px solid var(--muted);opacity:.3;width:14px"></i>${state.yB}</span></div>`;
     return;
   }
-  const H = 280, pt = 12, pb = 28, n = m1 - m0 + 1;
+  const H = narrow ? 240 : 300, pt = 12, pb = 28, n = m1 - m0 + 1;
   const sA = c => sl(A(c)), sB = c => sl(B(c));
   const vals = sel.flatMap(s => state.cmpPrev ? sB(s.c).concat(sA(s.c)) : sA(s.c));
   const max = niceMax(Math.max(...vals, 1)*1.05);
@@ -836,7 +946,7 @@ function drawCompare(){
   const path = arr => arr.map((v,i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
   let s = '';
   for (let k = 0; k <= 4; k++){ const y = Y(max*k/4); s += `<line class="gl" x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}"/><text class="ax" x="${pl - 8}" y="${y + 4}" text-anchor="end">${short(max*k/4)}</text>`; }
-  MON.slice(m0,m1+1).forEach((m,i) => { s += `<text class="ax" x="${X(i)}" y="${H - 8}" text-anchor="middle">${m}</text>`; });
+  MON.slice(m0,m1+1).forEach((m,i) => { if (narrow && n > 6 && i % 2) return; s += `<text class="ax" x="${X(i)}" y="${H - 8}" text-anchor="middle">${m}</text>`; });
   sel.forEach(r => {
     if (state.cmpPrev) s += `<path d="${path(sB(r.c))}" fill="none" stroke="${r.col}" stroke-width="1.6" stroke-dasharray="5 4" opacity=".75"/>`;
     s += `<path d="${path(sA(r.c))}" fill="none" stroke="${r.col}" stroke-width="2.5" stroke-linejoin="round"/>`;
