@@ -235,6 +235,39 @@ tfoot td{font-weight:700;border-top:1px solid var(--rule);background:var(--canva
   .hbar{grid-template-columns:minmax(0,1fr) auto}
   .hbar .bar{grid-column:1 / -1;order:3}
 }
+
+/* Koppelingen */
+.ksec{padding:0;gap:0;overflow:hidden}
+.ksec > .khead{padding:18px 18px 12px}
+.krow{border-top:1px solid var(--rule-2);padding:16px 18px;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center}
+.klogo{width:44px;height:44px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff}
+.kname{font-weight:700;font-size:16px}
+.kdesc{font-size:14.5px;color:var(--muted);margin-top:2px}
+.kmeta{font-size:13.5px;color:var(--muted);margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.kact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.kbtn{font:inherit;font-size:14.5px;font-weight:600;border-radius:7px;padding:9px 14px;cursor:pointer;border:1px solid var(--rule);background:var(--paper);color:var(--ink);white-space:nowrap}
+.kbtn:hover{background:var(--canvas)}
+.kbtn.pri{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
+.kbtn.pri:hover{background:#243b3b}
+.kbtn.link{border:0;background:none;color:var(--bad);padding:9px 6px}
+.kpanel{grid-column:1 / -1;background:var(--canvas);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:12px;margin-top:4px;font-size:15px}
+.kpanel ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.kpanel label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;max-width:460px}
+.kpanel input{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--rule);border-radius:7px;background:var(--paper);color:var(--ink)}
+.kpanel input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.kpanel code{background:var(--paper);border:1px solid var(--rule);border-radius:5px;padding:1px 6px;font-size:14px}
+.kmsg{font-size:14.5px;font-weight:600}
+.kmsg.ok{color:var(--good)} .kmsg.err{color:var(--bad)}
+.kbar{display:flex;gap:10px;flex-wrap:wrap}
+.ksum{display:flex;gap:36px;flex-wrap:wrap}
+.ksum b{font-size:28px;display:block;line-height:1.15}
+.ksum span{font-size:14.5px;color:var(--muted);font-weight:600}
+@media (max-width:560px){
+  .krow{grid-template-columns:36px 1fr;padding:14px}
+  .klogo{width:36px;height:36px;font-size:13px}
+  .kact{grid-column:1 / -1;justify-content:flex-start}
+  .kmeta > span[aria-hidden]{display:none}
+}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
 </style>
 
@@ -255,6 +288,7 @@ tfoot td{font-weight:700;border-top:1px solid var(--rule);background:var(--canva
       <a href="#maandagmail" data-v="maandagmail"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Maandagmail <span class="phase">3</span></a>
       <div class="ngroup">Beheer</div>
       <a href="#invoer" data-v="invoer"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>Invoer</a>
+      <a href="#koppelingen" data-v="koppelingen"><svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>Koppelingen</a>
     </nav>
     <div class="side-foot">Het getal achter een onderdeel is de fase waarin we het bouwen.</div>
   </aside>
@@ -928,7 +962,7 @@ V.invoer = {
   html(){
     const cs = CH.filter(c => c.type !== 'Eigen webshop' && c.type !== 'Partnershop');
     return `
-    <div class="callout">Kanalen met een koppeling worden elke nacht automatisch bijgewerkt. Voor de rest vul je hier eens per maand de omzet in. In dit prototype werkt het invullen wel, maar wordt niets opgeslagen.</div>
+    <div class="callout">Kanalen met een koppeling (zie <a href="#koppelingen">Koppelingen</a>) worden elke nacht automatisch bijgewerkt. Voor de rest vul je hier eens per maand de omzet in. In dit prototype werkt het invullen wel, maar wordt niets opgeslagen.</div>
     <div class="card">
       <div><h2>Maandomzet 2026</h2><div class="sub">Wijzig een bedrag en bekijk het resultaat direct onder Verkoopkanalen</div></div>
       <div class="tbl-wrap"><table class="inv">
@@ -939,6 +973,101 @@ V.invoer = {
   },
   after(){
     document.querySelector('.inv').addEventListener('change', e => { const i = e.target; if (!i.dataset.c) return; const v = Math.max(0, Number(i.value) || 0); CH[+i.dataset.c].data[1][+i.dataset.m] = v; i.value = v; });
+  }
+};
+
+/* ---------- Koppelingen ---------- */
+const KOP = [
+  { id:'wc-ma', group:'shop', name:'majestically.nl', desc:'Eigen webshop: bestellingen, producten, retouren en herkomst', logo:'M', col:'#0f3d40', kind:'woo', url:'https://majestically.nl', status:'ok', last:'vannacht om 03:00' },
+  { id:'wc-op', group:'shop', name:'shop.opwekking.nl', desc:'Partnershop: bestellingen en producten', logo:'O', col:'#3b8fe6', kind:'woo', url:'https://shop.opwekking.nl', partner:true, status:'ok', last:'vannacht om 03:00' },
+  { id:'wc-hp', group:'shop', name:'webshop.hourofpower.nl', desc:'Partnershop: bestellingen en producten', logo:'H', col:'#7a5af0', kind:'woo', url:'https://webshop.hourofpower.nl', partner:true, status:'off' },
+  { id:'wc-vp', group:'shop', name:'visjeposters.nl', desc:'Partnershop: bestellingen en producten', logo:'V', col:'#f07b3d', kind:'woo', url:'https://visjeposters.nl', partner:true, status:'off' },
+  { id:'wefact', group:'admin', name:'WeFact', desc:'Facturen voor Pinksterconferentie, festivals, ABC en CBC', logo:'W', col:'#1e7b45', kind:'key', fields:[['key','API-sleutel']], status:'off',
+    steps:['Log in op WeFact en ga naar <b>Instellingen</b> en dan <b>API</b>.', 'Klik op <b>API-sleutel aanmaken</b>.', 'Zet bij <b>Toegestane IP-adressen</b> ons adres: <code>203.0.113.10</code> <span class="muted">(voorbeeld)</span>.', 'Kopieer de sleutel en plak hem hieronder.'] },
+  { id:'mailjet', group:'admin', name:'Mailjet', desc:'Resultaten van nieuwsbrieven en verzenden van de maandagmail', logo:'MJ', col:'#c98a1e', kind:'key', fields:[['key','API-sleutel'],['secret','Geheime sleutel']], status:'off',
+    steps:['Log in op Mailjet en ga naar <b>Accountinstellingen</b> en dan <b>API-sleutelbeheer</b>.', 'Kopieer de <b>API-sleutel</b> en de <b>geheime sleutel</b>.', 'Plak ze hieronder.'] },
+  { id:'gads', group:'mkt', name:'Google Ads', desc:'Advertentiekosten en resultaten', logo:'G', col:'#454a4f', kind:'managed', status:'ok', last:'vannacht om 03:00' },
+  { id:'meta', group:'mkt', name:'Meta (Facebook en Instagram)', desc:'Advertentiekosten en resultaten', logo:'f', col:'#454a4f', kind:'managed', status:'ok', last:'vannacht om 03:00' },
+  { id:'ga4', group:'mkt', name:'Google Analytics', desc:'Bezoekers, conversie en verlaten winkelwagens', logo:'GA', col:'#454a4f', kind:'managed', status:'ok', last:'vannacht om 03:00' }
+];
+const kopUI = { open:null, msg:{}, ask:null };
+function kopStatus(k){
+  if (k.status === 'ok') return '<span class="chip up">● Gekoppeld</span>';
+  if (k.status === 'err') return '<span class="chip down">● Fout</span>';
+  return '<span class="chip flat">Niet gekoppeld</span>';
+}
+function kopRow(k){
+  const open = kopUI.open === k.id, m = kopUI.msg[k.id];
+  let act = '';
+  if (k.kind === 'managed') act = '';
+  else if (k.status === 'ok') act = `<button class="kbtn" data-k="test" data-id="${k.id}">Test verbinding</button><button class="kbtn link" data-k="ask" data-id="${k.id}">Ontkoppelen</button>`;
+  else act = `<button class="kbtn pri" data-k="open" data-id="${k.id}" aria-expanded="${open}">${open ? 'Sluiten' : 'Koppelen'}</button>`;
+  const meta = [kopStatus(k)];
+  if (k.status === 'ok' && k.last) meta.push('Laatst bijgewerkt: ' + k.last);
+  if (k.masked) meta.push('Sleutel: ' + k.masked);
+  if (k.kind === 'managed') meta.push('Geregeld door Online Harvest');
+  let panel = '';
+  if (kopUI.ask === k.id) panel = `<div class="kpanel" role="alertdialog" aria-label="Ontkoppelen bevestigen"><div>Weet je zeker dat je <b>${esc(k.name)}</b> wilt ontkoppelen? Het dashboard haalt dan geen nieuwe cijfers meer op uit deze bron.</div><div class="kbar"><button class="kbtn pri" data-k="off" data-id="${k.id}">Ja, ontkoppelen</button><button class="kbtn" data-k="cancel" data-id="${k.id}">Annuleren</button></div></div>`;
+  if (open && k.kind === 'woo') panel = `<div class="kpanel">
+      <div>Je gaat naar je eigen shop. Log daar in en klik op <b>Goedkeuren</b>. Het dashboard krijgt alleen <b>leesrechten</b>: het kan niets in de shop veranderen.</div>
+      <label>Adres van de shop<input type="url" id="kurl-${k.id}" value="${k.url}"></label>
+      <div class="kbar"><button class="kbtn pri" data-k="woo" data-id="${k.id}">Naar de shop om goed te keuren</button>${k.partner ? `<button class="kbtn" data-k="link" data-id="${k.id}">Koppellink kopiëren</button>` : ''}</div>
+      ${k.partner ? '<div class="muted">Beheert iemand anders deze shop? Stuur de koppellink naar de beheerder. Die keurt het dan goed met de eigen inlog van de shop.</div>' : ''}
+    </div>`;
+  if (open && k.kind === 'key') panel = `<div class="kpanel">
+      <ol>${k.steps.map(x => `<li>${x}</li>`).join('')}</ol>
+      ${k.fields.map(([f,l]) => `<label>${l}<input type="password" autocomplete="off" id="kf-${k.id}-${f}" placeholder="Plak hier de ${l === 'Geheime sleutel' ? 'geheime sleutel' : l}"></label>`).join('')}
+      <div class="kbar"><button class="kbtn pri" data-k="save" data-id="${k.id}">Opslaan en testen</button></div>
+      <div class="muted">De sleutel wordt versleuteld opgeslagen. Daarna is hij voor niemand meer zichtbaar, ook niet voor ons.</div>
+    </div>`;
+  return `<div class="krow" id="krow-${k.id}">
+    <div class="klogo" style="background:${k.col}" aria-hidden="true">${k.logo}</div>
+    <div><div class="kname">${esc(k.name)}</div><div class="kdesc">${k.desc}</div><div class="kmeta">${meta.join('<span aria-hidden="true">·</span>')}</div>${m ? `<div class="kmsg ${m[0]}" role="status" style="margin-top:6px">${m[1]}</div>` : ''}</div>
+    <div class="kact">${act}</div>
+    ${panel}
+  </div>`;
+}
+V.koppelingen = {
+  title:'Koppelingen', meta:'Sluit hier zelf de bronnen aan waar het dashboard zijn cijfers uit haalt', period:false,
+  html(){
+    const own = KOP.filter(k => k.kind !== 'managed'), on = own.filter(k => k.status === 'ok').length;
+    const sec = (g, t, sub) => `<div class="card ksec"><div class="khead"><h2>${t}</h2><div class="sub">${sub}</div></div>${KOP.filter(k => k.group === g).map(kopRow).join('')}</div>`;
+    return `
+    <div class="callout">In dit prototype werkt het koppelen als voorbeeld: er gaat niets naar een echte shop of dienst. In het echte dashboard haalt elke koppeling elke nacht de nieuwe cijfers op.</div>
+    <div class="card"><div class="ksum">
+      <div><b>${on} van ${own.length}</b><span>Koppelingen actief</span></div>
+      <div><b>${own.length - on}</b><span>Nog te koppelen</span></div>
+    </div></div>
+    ${sec('shop','Webshops','Koppelen gaat met één klik via WooCommerce. Je hoeft geen sleutel over te typen.')}
+    ${sec('admin','Administratie en e-mail','Maak in de dienst een sleutel aan en plak die hier. De stappen staan erbij.')}
+    ${sec('mkt','Marketing','Deze koppelingen regelen wij via Online Harvest. Je hoeft hier niets te doen.')}`;
+  },
+  after(){
+    const view = document.getElementById('view');
+    if (view.dataset.kop) return; view.dataset.kop = '1';
+    view.addEventListener('click', e => {
+      const b = e.target.closest('button[data-k]'); if (!b) return;
+      const k = KOP.find(x => x.id === b.dataset.id), a = b.dataset.k;
+      delete kopUI.msg[k.id];
+      if (a === 'open') kopUI.open = kopUI.open === k.id ? null : k.id;
+      if (a === 'woo') {
+        const u = (document.getElementById('kurl-' + k.id).value || '').trim();
+        if (!/^https?:\/\/[^\s.]+\.[^\s]+/.test(u)) { kopUI.msg[k.id] = ['err','Vul een geldig adres in, bijvoorbeeld https://shop.nl']; }
+        else { k.url = u; k.status = 'ok'; k.last = 'zojuist'; kopUI.open = null; kopUI.msg[k.id] = ['ok','Gekoppeld. In het echte dashboard ga je eerst naar de shop om goed te keuren; daarna kom je hier terug.']; }
+      }
+      if (a === 'link') { kopUI.msg[k.id] = ['ok','Koppellink gekopieerd. Stuur hem naar de beheerder van de shop.']; }
+      if (a === 'save') {
+        const vals = k.fields.map(([f]) => (document.getElementById('kf-' + k.id + '-' + f).value || '').trim());
+        if (vals.some(v => v.length < 8)) { kopUI.msg[k.id] = ['err','Plak de volledige sleutel. Controleer of er niets ontbreekt.']; }
+        else { k.status = 'ok'; k.last = 'zojuist'; k.masked = '•••• ' + vals[0].slice(-4); kopUI.open = null; kopUI.msg[k.id] = ['ok','Verbinding werkt. De eerste cijfers komen binnen bij de volgende nachtelijke update.']; }
+      }
+      if (a === 'test') kopUI.msg[k.id] = ['ok','Verbinding werkt.'];
+      kopUI.ask = a === 'ask' ? k.id : null;
+      if (a === 'off') { k.status = 'off'; k.last = null; k.masked = null; kopUI.msg[k.id] = ['ok','Ontkoppeld.']; }
+      view.innerHTML = V.koppelingen.html();
+      const focus = kopUI.open && view.querySelector('#krow-' + kopUI.open + ' .kpanel input');
+      if (focus && a === 'open') focus.focus();
+    });
   }
 };
 
