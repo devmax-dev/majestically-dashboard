@@ -365,6 +365,38 @@ body.noscroll{overflow:hidden}
 .kbtn:hover{background:var(--card-hi)}
 @media (max-width:1080px){ .stats.k3s{grid-template-columns:repeat(2,minmax(0,1fr))} .hide-m{display:none} }
 @media (max-width:560px){ .stats.k3s{grid-template-columns:minmax(0,1fr)} .hide-s{display:none} .only-s{display:block} .ktbl .kmeta > span{display:none} .ktbl td,.ktbl th{padding-left:6px;padding-right:6px} .ktbl{font-size:14.5px} .ktbl .cname{overflow-wrap:anywhere} .stats.k3s .stat .sf span:first-child{display:inline} }
+
+/* Apple-stijl bedieningselementen */
+:root{--fill:rgba(118,118,128,.24);--fill-2:rgba(118,118,128,.34);--ios-green:#30d158;--thumb:#636366}
+.filters{background:rgba(28,28,30,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:14px 18px;gap:14px 32px}
+.flabel{font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:.01em}
+.seg{position:relative;display:inline-flex;flex-wrap:nowrap;background:var(--fill);border:0;border-radius:9px;padding:2px;gap:0;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{position:relative;z-index:1;border:0;background:none;border-radius:7px;padding:6px 15px;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;cursor:pointer;opacity:.82;transition:opacity .15s}
+.seg button[aria-pressed="true"]{background:var(--thumb);box-shadow:0 3px 8px rgba(0,0,0,.25);opacity:1}
+.seg.has-thumb button[aria-pressed="true"]{background:none;box-shadow:none}
+.seg button:hover:not([aria-pressed="true"]){opacity:1;color:var(--ink)}
+.seg button:disabled{opacity:.3;cursor:not-allowed}
+.seg button + button::before{content:"";position:absolute;left:0;top:28%;height:44%;width:1px;background:rgba(255,255,255,.16);transition:opacity .2s}
+.seg button[aria-pressed="true"]::before,.seg button[aria-pressed="true"] + button::before{opacity:0}
+.seg .thumb{position:absolute;top:2px;bottom:2px;left:2px;z-index:0;border-radius:7px;background:var(--thumb);box-shadow:0 3px 8px rgba(0,0,0,.25),0 1px 1px rgba(0,0,0,.12);transition:left .28s cubic-bezier(.3,.8,.25,1),width .28s cubic-bezier(.3,.8,.25,1),opacity .15s}
+.seg.small button{padding:4px 11px;font-size:12.5px}
+.sel{border:0;border-radius:8px;padding:7px 32px 7px 12px;font-size:14.5px;font-weight:500;min-width:0;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='14' viewBox='0 0 9 14'%3E%3Cpath d='M1.5 5 4.5 2 7.5 5M1.5 9 4.5 12 7.5 9' fill='none' stroke='%23ebebf5' stroke-opacity='.6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center}
+.sel:hover{background-color:var(--fill-2)}
+.sel:focus-visible{outline:3px solid rgba(10,132,255,.6);outline-offset:1px}
+.switch{gap:10px}
+.switch .track{width:46px;height:28px;border-radius:14px;background:rgba(120,120,128,.36);transition:background .25s}
+.switch .track::after{top:2px;left:2px;width:24px;height:24px;box-shadow:0 3px 8px rgba(0,0,0,.15),0 3px 1px rgba(0,0,0,.06);transition:transform .25s cubic-bezier(.3,.8,.25,1)}
+.switch input:checked + .track{background:var(--ios-green)}
+.switch input:checked + .track::after{transform:translateX(18px)}
+.switch input:focus-visible + .track{outline:3px solid rgba(10,132,255,.6)}
+.qbtn{border:0;background:var(--fill);border-radius:999px;padding:6px 14px;font-size:13.5px}
+.qbtn:hover{background:var(--fill-2)}
+.info,.stat .info,.flabel .info{border-radius:50%!important}
+.daterange{border:0;background:var(--fill);border-radius:8px}
+.cb{border-radius:6px}
+@media (max-width:560px){ .seg button{padding:6px 11px;font-size:13px} .filters{padding:12px 14px} .kfilters .fgroup:first-child{width:100%} .kfilters .seg{display:flex;width:100%} .kfilters .seg button{flex:1 1 auto;padding:6px 7px;font-size:12.5px} .kfilters .seg .lg{display:none} .kfilters .seg .shortl{display:inline} }
+.shortl{display:none}
 </style>
 
 <div class="banner"><b>Prototype met demodata.</b> Dit zijn geen echte cijfers van MajesticAlly.</div>
@@ -545,7 +577,7 @@ CH[4].years[2024] = [0,0,0,0,497300,0,0,0,0,0];
 const YEARS = [2026, 2025, 2024];
 const PINK = 4;
 const MONF = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
-const CHP = {vorige:{label:'Vorige maand', r:[9,9]}, kwartaal:{label:'Laatste 3 maanden', r:[7,9]}, jaar:{label:'Dit jaar', r:[0,9]}};
+const CHP = {vorige:{label:'Vorige maand', s:'Vorige mnd', r:[9,9]}, kwartaal:{label:'Laatste 3 maanden', s:'3 mnd', r:[7,9]}, jaar:{label:'Dit jaar', s:'Dit jaar', r:[0,9]}};
 const A = c => c.years[state.yA], B = c => c.years[state.yB];
 const tot = a => a.reduce((x,y) => x + y, 0);
 function mRange(){ return state.chP === 'aangepast' ? [Math.min(state.m0, state.m1), Math.max(state.m0, state.m1)] : CHP[state.chP].r; }
@@ -756,7 +788,7 @@ V.overzicht = {
     <div class="g21">
       <div class="card">
         <div class="card-head"><div><h2>Omzetontwikkeling</h2><div class="sub">Dit jaar tegenover dezelfde periode vorig jaar</div></div>
-          <div class="tabs" id="gran" role="group" aria-label="Weergave">${['dag','week','maand'].map(g => `<button type="button" data-g="${g}" aria-pressed="${state.gran === g}">${g[0].toUpperCase() + g.slice(1)}</button>`).join('')}</div></div>
+          <div class="seg" id="gran" role="group" aria-label="Weergave">${['dag','week','maand'].map(g => `<button type="button" data-g="${g}" aria-pressed="${state.gran === g}">${g[0].toUpperCase() + g.slice(1)}</button>`).join('')}</div></div>
         <div class="legend"><span><i></i>2026</span><span><i class="prev"></i>2025</span></div>
         <div class="chart" id="revChart"></div>
       </div>
@@ -797,7 +829,7 @@ V.kanalen = {
     const monthSum = f => { const out = []; for (let m = m0; m <= m1; m++) out.push(all.reduce((a,c) => a + f(c, m), 0)); return out; };
     const opts = (list, sel) => list.map(y => `<option value="${y}"${y === sel ? ' selected' : ''}>${y}</option>`).join('');
     const mopts = sel => MONF.slice(0,10).map((m,i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${m}</option>`).join('');
-    const pBtns = Object.entries(CHP).map(([k,p]) => `<button type="button" data-p="${k}" aria-pressed="${state.chP === k}">${p.label}</button>`).join('') + `<button type="button" data-p="aangepast" aria-pressed="${state.chP === 'aangepast'}">Aangepast</button>`;
+    const pBtns = Object.entries(CHP).map(([k,p]) => `<button type="button" data-p="${k}" aria-pressed="${state.chP === k}" aria-label="${p.label}"><span class="lg">${p.label}</span><span class="shortl" aria-hidden="true">${p.s}</span></button>`).join('') + `<button type="button" data-p="aangepast" aria-pressed="${state.chP === 'aangepast'}">Aangepast</button>`;
     const th = (k, l, cls) => `<th class="${cls || ''}" aria-sort="${sk === k ? (dir < 0 ? 'descending' : 'ascending') : 'none'}"><button type="button" class="sortb" data-sort="${k}">${l}<span class="sarr" aria-hidden="true">${sk === k ? (dir < 0 ? '↓' : '↑') : '↕'}</span></button></th>`;
     const spark = c => { const a = A(c), b = B(c), mx = Math.max(...a, ...b) || 1; return `<svg class="spk" viewBox="0 0 100 28" aria-hidden="true">${a.map((v,i) => { const o = i >= m0 && i <= m1 ? 1 : .28; return `<rect x="${i*10 + 1}" y="${28 - b[i]/mx*26}" width="8" height="${b[i]/mx*26}" rx="1" fill="#3a3f47" opacity="${o}"/><rect x="${i*10 + 2.5}" y="${28 - v/mx*26}" width="5" height="${v/mx*26}" rx="1" fill="var(--teal)" opacity="${o}"/>`; }).join('')}</svg>`; };
     const pinkInfo = 'De Pinksterconferentie valt niet elk jaar in dezelfde maand (2024 en 2026 in mei, 2025 in juni). Vergelijk je losse maanden, zet hem dan uit.';
@@ -823,7 +855,7 @@ V.kanalen = {
     <section class="card kcard">
       <div class="card-head">
         <div><h2>Kanalen</h2><div class="sub">Vink kanalen aan om ze in de grafiek te zien. Klik op een naam voor details.</div></div>
-        <div class="tabs" id="cmpMode" role="group" aria-label="Weergave grafiek">
+        <div class="seg" id="cmpMode" role="group" aria-label="Weergave grafiek">
           <button type="button" data-m="maand" aria-pressed="${mode === 'maand'}"${single ? ' disabled title="Kies minstens twee maanden"' : ''}>Per maand</button>
           <button type="button" data-m="totaal" aria-pressed="${mode === 'totaal'}">Totaal</button>
         </div>
@@ -1290,7 +1322,26 @@ function render(){
   if (onBtn && periodsEl.scrollWidth > periodsEl.clientWidth) periodsEl.scrollLeft = Math.max(0, onBtn.offsetLeft - periodsEl.offsetLeft - 24);
   document.getElementById('view').innerHTML = view.html();
   if (view.after) view.after();
+  segSync();
 }
+
+/* Apple-achtige segmented control: schuivend blokje onder de gekozen knop */
+const segPos = {};
+function segSync(){
+  document.querySelectorAll('.seg').forEach((g, n) => {
+    const key = g.id || 'seg' + n, on = g.querySelector('button[aria-pressed="true"]');
+    let t = g.querySelector(':scope > .thumb');
+    if (!on){ if (t) t.style.opacity = 0; return; }
+    const fresh = !t;
+    if (fresh){ t = document.createElement('span'); t.className = 'thumb'; t.setAttribute('aria-hidden','true'); g.prepend(t); g.classList.add('has-thumb'); }
+    const pos = {l: on.offsetLeft, w: on.offsetWidth};
+    if (fresh && segPos[key]){ t.style.transition = 'none'; t.style.left = segPos[key].l + 'px'; t.style.width = segPos[key].w + 'px'; t.offsetWidth; t.style.transition = ''; }
+    t.style.opacity = 1; t.style.left = pos.l + 'px'; t.style.width = pos.w + 'px';
+    segPos[key] = pos;
+  });
+}
+document.addEventListener('click', e => { if (e.target.closest('.seg')) requestAnimationFrame(segSync); });
+window.addEventListener('resize', () => requestAnimationFrame(segSync));
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0,0); });
 /* Zoeken: snel naar een onderdeel */
 const qEl = document.getElementById('q');
